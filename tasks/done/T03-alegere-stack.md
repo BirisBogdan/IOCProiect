@@ -1,7 +1,7 @@
 # T03 – Alegerea stack-ului tehnic
 
-**Status:** de făcut
-**Responsabil:**
+**Status:** gata
+**Responsabil:** echipa (Bogdan)
 **Depinde de:** T02 (platforma țintă: tabletă / calculator / smart board)
 
 ## Context
@@ -22,8 +22,8 @@ Jocul rulează în browser, trebuie să meargă pe calculator, tabletă și tabl
 - [ ] Listăm 2–3 opțiuni (de ex. HTML/CSS/JS simplu, un framework UI, un motor de joc 2D web)
 - [ ] Comparăm pe cerințele de mai sus
 - [ ] Facem un mic test: un buton mare + un sunet + un drag pe tabletă
-- [ ] Notăm decizia în [docs/decizii.md](../docs/decizii.md)
-- [ ] Actualizăm „Comenzi” în CLAUDE.md și „Cum rulez proiectul” în README
+- [x] Notăm decizia în [docs/decizii.md](../../docs/decizii.md)
+- [x] Actualizăm „Comenzi” în CLAUDE.md și „Cum rulez proiectul” în README
 
 ## Criterii de acceptare
 
@@ -31,4 +31,9 @@ Jocul rulează în browser, trebuie să meargă pe calculator, tabletă și tabl
 
 ## Rezultat
 
-_De completat._
+Echipa a ales **TypeScript + Vite**, cu HTML/CSS/DOM simplu, fără framework (vezi [docs/decizii.md](../../docs/decizii.md)).
+
+- Vite: pornire rapidă (`npm run dev`), reîncărcare live, build static care merge în orice browser și pe smart board.
+- Fără framework: fiecare coleg își scrie evenimentele direct în DOM, fără să învețe o librărie nouă.
+- Alternative discutate: React + Vite (util doar dacă echipa îl știe deja), Phaser (prea mult pentru ținte mari și atingere).
+- Stack-ul poate evolua pe parcurs.

@@ -10,10 +10,9 @@ Context complet: [README.md](README.md), [docs/concept.md](docs/concept.md), [do
 
 ## Stadiu actual
 
-- Suntem în **faza de proiectare**. Stack-ul **NU este ales**.
-- **Nu scrie cod** și nu adăuga dependențe / framework-uri până nu există o decizie înregistrată în [docs/decizii.md](docs/decizii.md).
-- Folderul `src/` rămâne gol (doar `.gitkeep`) până atunci.
-- Când se alege stack-ul, actualizează secțiunea „Comenzi” de mai jos și „Cum rulez proiectul” din README.
+- Varianta aleasă: **Harta aventurii** (vezi [docs/decizii.md](docs/decizii.md)).
+- Stack: **TypeScript + Vite**, HTML/CSS/DOM simplu, **fără framework**. Nu adăuga dependențe / framework-uri fără o decizie nouă în [docs/decizii.md](docs/decizii.md).
+- Codul stă în `src/`.
 
 ## Fluxul de lucru cu task-uri (TODO)
 
@@ -56,7 +55,12 @@ Acestea vin din observarea unui copil care se joacă și din cerințele proiectu
 
 ## Comenzi
 
-_Nu există încă (stack neales)._
+```bash
+npm install         # instalare dependențe
+npm run dev         # server de dezvoltare (http://localhost:5173)
+npm run build       # tsc --noEmit + build în dist/
+npm run typecheck   # doar verificarea tipurilor
+```
 
 ## Materiale de proiectare
 

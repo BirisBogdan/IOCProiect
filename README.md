@@ -18,7 +18,7 @@ Copilul își alege un animăluț de companie și are grijă de el: îl hrăneș
 
 ## Stadiul proiectului
 
-🟡 **Faza de proiectare.** Avem trei alternative de proiectare schițate și urmează discuția cu clientul. Stack-ul tehnic **nu este încă ales**, deci în repo nu există încă cod.
+🟡 **Început de implementare.** Varianta aleasă este **Harta aventurii**, iar stack-ul este **TypeScript + Vite**. Există setup-ul proiectului și un ecran principal simplu.
 
 Detalii:
 - [docs/concept.md](docs/concept.md) – ideea jocului, animalele și sarcinile lor
@@ -39,12 +39,29 @@ IOCProiect/
 │   ├── T01-...md
 │   └── done/                 # task-urile terminate se mută aici
 ├── docs/                     # documentație de proiectare
-└── src/                      # codul jocului (gol până alegem stack-ul)
+├── index.html                # pagina jocului (încarcă src/main.ts)
+├── package.json              # comenzile npm
+└── src/                      # codul jocului (TypeScript)
 ```
 
 ## Cum rulez proiectul
 
-_Va fi completat după alegerea stack-ului (vezi [T03](tasks/T03-alegere-stack.md))._
+Stack: **TypeScript + Vite** (fără framework). Ai nevoie de [Node.js](https://nodejs.org) 20.19+ sau 22+.
+
+```bash
+npm install       # o singură dată, instalează Vite și TypeScript
+npm run dev       # pornește jocul la http://localhost:5173
+```
+
+Alte comenzi:
+
+| Comandă | Ce face |
+|---|---|
+| `npm run build` | verifică tipurile și face build-ul final în `dist/` |
+| `npm run preview` | servește build-ul din `dist/` ca să-l verifici |
+| `npm run typecheck` | doar verificarea TypeScript |
+
+Cu `npm run dev` jocul e accesibil și de pe tabletă / smart board din aceeași rețea, la adresa „Network” afișată în terminal.
 
 ## Echipa
 
