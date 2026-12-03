@@ -10,12 +10,12 @@ Ecranul central al jocului, după schița „Harta aventurii”: un drum care ș
 
 ## Ce trebuie făcut
 
-- [ ] Drumul desenat (SVG sau CSS), care se scalează pe orice ecran
-- [ ] 3–5 locuri pe drum, fiecare cu animăluțul lui (evenimentele vin de la T24)
+- [x] Drumul desenat (SVG sau CSS), care se scalează pe orice ecran
+- [x] 3–5 locuri pe drum, fiecare cu animăluțul lui (evenimentele vin de la T24)
 - [ ] „!” roșu pe animalul care așteaptă ajutor, bifă verde după ce evenimentul e gata
 - [ ] Locul următor pulsează, ca să știe copilul unde să atingă (o singură țintă activă)
-- [ ] Vocea la intrare: „Avem nevoie de ajutorul tău!”
-- [ ] Butoane mari: „Acasă” (stânga sus) și sunet pornit/oprit (dreapta sus)
+- [x] Vocea la intrare: „Avem nevoie de ajutorul tău!”
+- [x] Butoane mari: „Acasă” (stânga sus) și sunet pornit/oprit (dreapta sus)
 - [ ] Medalia de la capăt se activează după ultimul eveniment și duce la ecranul final (T25)
 
 ## Criterii de acceptare

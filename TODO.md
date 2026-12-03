@@ -23,9 +23,9 @@ Reguli: vezi secțiunea „Fluxul de lucru cu task-uri” din [CLAUDE.md](CLAUDE
 ## Faza 3 – Meniu, hartă și scor (Bogdan)
 
 - [x] **T10** – Ecranul principal: titlu, cele 6 animăluțe, buton Start mare cu voce („Hai să ajutăm animăluțele!”), buton sunet pornit/oprit — Bogdan
-- [ ] **T21** – Navigare între ecrane (principal → hartă → scor) și buton „Acasă” — Bogdan
+- [~] **T21** – Navigare între ecrane (principal → hartă → scor) și buton „Acasă” — Bogdan
 - [ ] **T22** – Contractul evenimentelor: `registerEvent`, tipuri comune, încărcare automată din `src/events/`, ghid pentru colegi în `docs/` → [tasks/T22-contract-evenimente.md](tasks/T22-contract-evenimente.md) — Bogdan
-- [ ] **T23** – Ecranul „Harta aventurii”: drumul, locurile animalelor, „!” / bifă, medalia la final → [tasks/T23-harta-aventurii.md](tasks/T23-harta-aventurii.md) — Bogdan
+- [~] **T23** – Ecranul „Harta aventurii”: drumul, locurile animalelor, „!” / bifă, medalia la final → [tasks/T23-harta-aventurii.md](tasks/T23-harta-aventurii.md) — Bogdan
 - [ ] **T24** – Alegerea aleatoare a evenimentelor pe hartă (animale diferite, fără repetări) — Bogdan
 - [ ] **T25** – Ecranul final: stelele adunate, medalia „Mic salvator”, buton „Mai joc o dată” — Bogdan
 - [ ] **T26** – Utilitare comune pentru evenimente: voce, laudă („Foarte bine!”), clătinare la greșeală, stea — Bogdan

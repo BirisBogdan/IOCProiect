@@ -62,3 +62,58 @@ body {
 
 @keyframes breathe { 50% { transform: scale(1.06); } }
 @keyframes pop { 50% { transform: scale(1.2); } }
+
+/* ---------- Harta aventurii ---------- */
+
+.map-screen {
+  justify-content: flex-start;
+  gap: 1vh;
+  padding: 1.5rem;
+  background: #eaf6e1;
+}
+
+.map-header {
+  width: 100%;
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.map-header .icon-btn { top: 1.5rem; }
+.home-btn { left: 1.5rem; }
+
+.map-title { font-size: clamp(2rem, 5vw, 3.5rem); }
+
+.map {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.map-road, .map-road-dash {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.map-road { stroke: #e3d2b0; stroke-width: 46; }
+.map-road-dash { stroke: #6d5a3f; stroke-width: 5; stroke-dasharray: 18 16; }
+
+.map text { text-anchor: middle; }
+.map-decor { font-size: 140px; }
+.map-animal { font-size: 120px; }
+.map-medal { font-size: 150px; }
+.map-label {
+  font-size: 38px;
+  fill: #555;
+}
+
+.map-badge circle { fill: #e53935; stroke: #fff; stroke-width: 6; }
+.map-badge text { fill: #fff; font-size: 56px; font-weight: bold; }
+.map-badge { animation: badge-pulse 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+.map-legend {
+  font-size: 1rem;
+  color: #777;
+}
+
+@keyframes badge-pulse { 50% { scale: 1.15; } }

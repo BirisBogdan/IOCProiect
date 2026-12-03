@@ -32,10 +32,10 @@ npm run typecheck   # doar verificarea TypeScript
 ```
 index.html              # pagina jocului, încarcă src/main.ts
 src/
-  main.ts               # punctul de intrare (acum: ecranul principal)
+  main.ts               # punctul de intrare, navigarea între ecrane
   style.css             # stiluri comune (butoane mari, animații)
-  core/                 # (planificat) navigare între ecrane, voce, sunet, registrul de evenimente
-  screens/              # (planificat) meniu, hartă, scor final
+  core/                 # voce și sunet (sound.ts); (planificat) registrul de evenimente
+  screens/              # menu.ts, map.ts; (planificat) scor final
   events/               # (planificat) evenimentele colegilor, câte un folder fiecare
     <animal>-<nume>/    #   ex. pisica-lapte/  → index.ts + imagini/sunete proprii
 docs/                   # documentație de proiectare (în română)
