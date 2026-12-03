@@ -1,44 +1,55 @@
-# TODO – Am grijă de animăluțul meu
+# TODO – Am grijă de animăluțul meu: Harta aventurii
 
 Legendă: `[ ]` de făcut · `[~]` în lucru · `[x]` gata · `[!]` blocat
 
-Reguli: vezi secțiunea „Fluxul de lucru cu task-uri” din [CLAUDE.md](CLAUDE.md).
+Reguli: vezi secțiunea „Fluxul de lucru cu task-uri” din [CLAUDE.md](CLAUDE.md). Când iei un task, trece-ți numele în dreptul lui.
 
-## Faza 1 – Proiectare și cerințe
+**Flow-ul jocului:** ecran principal (Start) → harta aventurii cu evenimente alese aleator → ecran final cu scorul.
+
+## Faza 1 – Proiectare
 
 - [x] **T00** – Prezentarea ideii de proiect (pptx „Am grijă de animăluțul meu”)
 - [x] **T01** – Trei alternative de proiectare + schițe low-fidelity (A / B / C și 1 / 2 / 3)
-- [ ] **T02** – Întâlnirea cu clientul: prezentăm alternativele și completăm fișa de feedback → [tasks/T02-feedback-client.md](tasks/T02-feedback-client.md)
+- [ ] **T02** – Întâlnirea cu clientul: prezentăm alternativele și varianta aleasă, completăm fișa de feedback → [tasks/T02-feedback-client.md](tasks/T02-feedback-client.md)
 - [x] **T03** – Alegerea stack-ului tehnic: TypeScript + Vite → [tasks/done/T03-alegere-stack.md](tasks/done/T03-alegere-stack.md)
-- [x] **T04** – Alegem / combinăm varianta finală și o documentăm în `docs/decizii.md` (Harta aventurii)
-- [ ] **T05** – Prototip pe hârtie „jucabil” și test cu un copil → [tasks/T05-prototip-hartie.md](tasks/T05-prototip-hartie.md)
-- [ ] **T06** – Lista finală de animale și sarcini pentru prima versiune (MVP)
+- [x] **T04** – Varianta finală: Harta aventurii (notată în [docs/decizii.md](docs/decizii.md))
+- [ ] **T05** – Prototip pe hârtie „jucabil” al hărții și test cu un copil → [tasks/T05-prototip-hartie.md](tasks/T05-prototip-hartie.md)
 
-## Faza 2 – Setup tehnic (după T03)
+## Faza 2 – Setup tehnic
 
-- [x] **T07** – Inițializare proiect în `src/` cu stack-ul ales (TS + Vite, ecran principal simplu)
+- [x] **T07** – Inițializare proiect TypeScript + Vite
 - [x] **T08** – Comenzi de rulare/build în README și CLAUDE.md
-- [ ] **T09** – Structură de foldere pentru resurse (imagini, sunete, voce)
 
-## Faza 3 – Implementare MVP
+## Faza 3 – Meniu, hartă și scor (Bogdan)
 
-- [~] **T10** – Ecranul „Joacă” (start): există ecranul cu buton Start; urmează legătura cu harta
-- [ ] **T11** – Ecranul de alegere a animăluțului
-- [ ] **T12** – Motorul de sarcini (o sarcină = instrucțiune audio + interacțiune + verificare)
-- [ ] **T13** – Feedback: laudă la reușită, clătinare + indiciu audio la greșeală
-- [ ] **T14** – Recompense: stea, obiecte de colecție
-- [ ] **T15** – Sărbătoarea finală
-- [ ] **T16** – Sarcinile pentru primul animal (de ales la T06)
-- [ ] **T17** – Înregistrări audio / voce pentru instrucțiuni
+- [x] **T10** – Ecranul principal: titlu, cele 6 animăluțe, buton Start mare cu voce („Hai să ajutăm animăluțele!”), buton sunet pornit/oprit — Bogdan
+- [ ] **T21** – Navigare între ecrane (principal → hartă → scor) și buton „Acasă” — Bogdan
+- [ ] **T22** – Contractul evenimentelor: `registerEvent`, tipuri comune, încărcare automată din `src/events/`, ghid pentru colegi în `docs/` → [tasks/T22-contract-evenimente.md](tasks/T22-contract-evenimente.md) — Bogdan
+- [ ] **T23** – Ecranul „Harta aventurii”: drumul, locurile animalelor, „!” / bifă, medalia la final → [tasks/T23-harta-aventurii.md](tasks/T23-harta-aventurii.md) — Bogdan
+- [ ] **T24** – Alegerea aleatoare a evenimentelor pe hartă (animale diferite, fără repetări) — Bogdan
+- [ ] **T25** – Ecranul final: stelele adunate, medalia „Mic salvator”, buton „Mai joc o dată” — Bogdan
+- [ ] **T26** – Utilitare comune pentru evenimente: voce, laudă („Foarte bine!”), clătinare la greșeală, stea — Bogdan
 
-## Faza 4 – Evaluare și accesibilitate
+## Faza 4 – Evenimentele colegilor (după T22)
 
+Fiecare coleg ia unul sau mai multe animale și face **câteva evenimente** (mini-jocuri de ~30–60 s) în `src/events/<animal>-<nume>/`. Ideile de mai jos sunt doar sugestii, din [docs/concept.md](docs/concept.md).
+
+- [ ] **T30** – Evenimente câine — Responsabil: _
+  - idei: alege hrana potrivită (boabe sau os), umple bolul cu apă, aruncă mingea, îl spală, îi pregătește cușca
+- [ ] **T31** – Evenimente pisică — Responsabil: _
+  - idei: lapte în bol, o perie, ghemul de lână, culcuș moale, recunoaște când toarce
+- [ ] **T32** – Evenimente hamster — Responsabil: _
+  - idei: hrană potrivită, apă, curăță cușca, culcuș, rotița și tunelurile
+- [ ] **T33** – Evenimente papagal — Responsabil: _
+  - idei: semințe și fructe potrivite, schimbă apa, curăță colivia, jucării, recunoaște sunetul papagalului
+- [ ] **T34** – Evenimente pește — Responsabil: _
+  - idei: îi dă mâncare (puțină!), curăță acvariul, pune plante și pietricele, găsește peștișorul ascuns
+- [ ] **T35** – Evenimente iepure — Responsabil: _
+  - idei: îi dă morcov, sortează jucăriile după culoare, labirint până la mingiuță, îl curăță cu buretele
+
+## Faza 5 – Sunet, testare și accesibilitate
+
+- [ ] **T17** – Înregistrări audio / voce pentru instrucțiuni (înlocuiesc vocea sintetică)
 - [ ] **T18** – Test pe smart board și pe tabletă (ținte mari, drag tolerant)
 - [ ] **T19** – Evaluare de uzabilitate cu copii / educatoare
 - [ ] **T20** – Verificare accesibilitate (contrast, mărime ținte, sunet pornit/oprit)
-
-## Idei pentru mai târziu
-
-- Salvarea progresului / colecției
-- Mai multe animale (pisică 7 sarcini, cățel 7, iepuraș 4, hamster, papagal, peștișor)
-- Modul „Detectivii animalelor” (sunete, hrană, unde locuiesc)

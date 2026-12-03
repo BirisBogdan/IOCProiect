@@ -1,7 +1,7 @@
 import './style.css';
 
 // Ecranul principal („Joacă”). Deocamdată doar butonul Start.
-// TODO(T10): Start duce la harta aventurii.
+// TODO(T21): Start duce la harta aventurii.
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 

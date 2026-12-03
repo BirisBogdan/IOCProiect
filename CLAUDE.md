@@ -109,7 +109,7 @@ Vin din observarea unui copil care se joacă și din cerințele proiectului. Nu 
 
 ## Git în echipă
 
-- Fiecare lucrează pe un branch propriu: `nume/Txx-descriere-scurta` (ex. `ana/T22-pisica-lapte`).
+- Fiecare lucrează pe un branch propriu: `nume/Txx-descriere-scurta` (ex. `ana/T31-pisica-lapte`).
 - Se face merge în `main` prin pull request, după ce `npm run build` trece și jocul pornește.
 - Mesaje de commit în română, cu ID-ul task-ului: `T03: alegere stack`.
 - Nu se fac commit-uri cu `node_modules/` sau `dist/` (sunt în `.gitignore`).

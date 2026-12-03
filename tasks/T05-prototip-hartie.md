@@ -10,7 +10,7 @@
 
 ## Ce trebuie făcut
 
-- [ ] Desenăm ecranele variantei alese (start, alegere animal, 2–3 sarcini, recompensă, final)
+- [ ] Desenăm ecranele variantei alese (ecran principal, hartă, 2–3 evenimente, ecran final)
 - [ ] Scriem replicile vocii pentru fiecare ecran
 - [ ] Testăm cu cel puțin un copil de 3–4 ani
 - [ ] Notăm unde s-a blocat, ce i-a plăcut, cât a durat
