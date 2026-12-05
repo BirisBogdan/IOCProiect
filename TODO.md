@@ -42,7 +42,7 @@ Fiecare coleg ia unul sau mai multe animale și face **câteva evenimente** (min
   - idei: hrană potrivită, apă, curăță cușca, culcuș, rotița și tunelurile
 - [ ] **T33** – Evenimente papagal — Responsabil: _
   - idei: semințe și fructe potrivite, schimbă apa, curăță colivia, jucării, recunoaște sunetul papagalului
-- [ ] **T34** – Evenimente pește — Responsabil: _
+- [~] **T34** – Evenimente pește — Responsabil: VladMcDash (prototip funcțional pe branch-ul `Peste`: mâncare, curățenie acvariu, peștișorul ascuns)
   - idei: îi dă mâncare (puțină!), curăță acvariul, pune plante și pietricele, găsește peștișorul ascuns
 - [ ] **T35** – Evenimente iepure — Responsabil: _
   - idei: îi dă morcov, sortează jucăriile după culoare, labirint până la mingiuță, îl curăță cu buretele
