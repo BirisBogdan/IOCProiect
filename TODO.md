@@ -34,8 +34,7 @@ Reguli: vezi secțiunea „Fluxul de lucru cu task-uri” din [CLAUDE.md](CLAUDE
 
 Fiecare coleg ia unul sau mai multe animale și face **câteva evenimente** (mini-jocuri de ~30–60 s) în `src/events/<animal>-<nume>/`. Ideile de mai jos sunt doar sugestii, din [docs/concept.md](docs/concept.md).
 
-- [ ] **T30** – Evenimente câine — Responsabil: Morar Luciana 
-    task-uri: ajuta catelul sa ajunga acasa, gaseste mingea catelului,alege mancarea potrivita, urmeaza labutele.
+- [ ] **T30** – Evenimente câine — Responsabil: _
   - idei: alege hrana potrivită (boabe sau os), umple bolul cu apă, aruncă mingea, îl spală, îi pregătește cușca
 - [ ] **T31** – Evenimente pisică — Responsabil: _
   - idei: lapte în bol, o perie, ghemul de lână, culcuș moale, recunoaște când toarce
