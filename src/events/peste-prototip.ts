@@ -1,5 +1,7 @@
-import './peste-prototip.css';
+import './peste.css';
 import { createSoundButton, speak } from '../core/sound';
+import { CLEAN_SVG, FISH_SVG, FOOD_SVG, PEEK_SVG, STAR_SVG } from './peste-svg';
+import type { FishEvent } from './peste-utils';
 import pesteMancare from './peste-mancare';
 import pesteAcvariu from './peste-acvariu';
 import pesteAscuns from './peste-ascuns';
@@ -7,52 +9,40 @@ import pesteAscuns from './peste-ascuns';
 // Prototip TEMPORAR pentru evenimentele pestelui (T34).
 // Pornit din butonul "Peste" de pe ecranul principal, ca sa demonstram ca ideea merge.
 // TODO(T22): cand exista registerEvent, evenimentele se inregistreaza acolo,
-// iar acest ecran si tipurile de mai jos dispar (harta porneste evenimentele).
+// iar acest ecran dispare (harta porneste evenimentele).
 
-/** Contextul primit de un eveniment (forma planificata in CLAUDE.md). */
-export interface EventCtx {
-  container: HTMLElement;
-  speak(text: string): void;
-  finish(stars: number): void;
-}
-
-export interface FishEvent {
-  id: string;
-  animal: 'peste';
-  title: string; // pentru adult; copilul nu citeste
-  author: string;
-  start(ctx: EventCtx): void;
-}
-
-const EVENTS: { event: FishEvent; icon: string }[] = [
-  { event: pesteMancare, icon: '🍽️' },
-  { event: pesteAcvariu, icon: '🧽' },
-  { event: pesteAscuns, icon: '🔍' },
+const EVENTS: { event: FishEvent; art: string }[] = [
+  { event: pesteMancare, art: FOOD_SVG },
+  { event: pesteAcvariu, art: CLEAN_SVG },
+  { event: pesteAscuns, art: PEEK_SVG },
 ];
 
 /** Ecranul cu cele 3 activitati ale pestelui. */
 export function showFishPrototype(app: HTMLElement, onHome: () => void): void {
   app.innerHTML = `
-    <main class="screen fish-screen">
+    <main class="screen peste-screen">
       <button class="icon-btn home-btn" aria-label="Acasa">🏠</button>
-      <h1 class="title">Pestisorul 🐟</h1>
-      <div class="fish-choices">
+      <header class="peste-header">
+        <div class="peste-header-fish">${FISH_SVG}</div>
+        <h1 class="peste-title">Pestisorul</h1>
+      </header>
+      <p class="peste-subtitle">Alege cum il ajuti pe pestisor</p>
+      <div class="peste-cards">
         ${EVENTS.map(
-          ({ event, icon }) => `
-          <button class="fish-choice" data-id="${event.id}">
-            <span class="fish-choice-icon">${icon}</span>
-            <span class="fish-choice-label">${event.title}</span>
+          ({ event, art }) => `
+          <button class="peste-card" data-id="${event.id}">
+            <span class="peste-card-art">${art}</span>
+            <span class="peste-card-label">${event.title}</span>
           </button>`,
         ).join('')}
       </div>
-      <p class="fish-note">Prototip: alege o activitate pentru pestisor.</p>
+      <p class="peste-note">Prototip – fiecare activitate dureaza cam un minut.</p>
     </main>
   `;
-  const screen = app.querySelector<HTMLElement>('.screen')!;
-  screen.prepend(createSoundButton());
+  app.querySelector<HTMLElement>('.screen')!.prepend(createSoundButton());
   app.querySelector<HTMLButtonElement>('.home-btn')!.addEventListener('click', onHome);
 
-  app.querySelectorAll<HTMLButtonElement>('.fish-choice').forEach((btn) => {
+  app.querySelectorAll<HTMLButtonElement>('.peste-card').forEach((btn) => {
     btn.addEventListener('click', () => {
       const found = EVENTS.find((e) => e.event.id === btn.dataset.id)!;
       runEvent(app, found.event, () => showFishPrototype(app, onHome));
@@ -65,14 +55,14 @@ export function showFishPrototype(app: HTMLElement, onHome: () => void): void {
 /** Porneste un eveniment intr-un container gol si arata stelele la final. */
 function runEvent(app: HTMLElement, event: FishEvent, onDone: () => void): void {
   app.innerHTML = `
-    <main class="screen fish-screen">
+    <main class="screen peste-screen peste-play">
       <button class="icon-btn home-btn" aria-label="Inapoi">⬅</button>
-      <div class="fish-event"></div>
+      <div class="peste-stage"></div>
     </main>
   `;
-  const screen = app.querySelector<HTMLElement>('.screen')!;
-  screen.prepend(createSoundButton());
-  const container = app.querySelector<HTMLElement>('.fish-event')!;
+  app.querySelector<HTMLElement>('.screen')!.prepend(createSoundButton());
+
+  const container = app.querySelector<HTMLElement>('.peste-stage')!;
   let finished = false;
 
   app.querySelector<HTMLButtonElement>('.home-btn')!.addEventListener('click', () => {
@@ -87,12 +77,20 @@ function runEvent(app: HTMLElement, event: FishEvent, onDone: () => void): void 
       if (finished) return;
       finished = true;
       const n = Math.min(3, Math.max(1, Math.round(stars))); // 1-3 stele, niciodata 0
+      const starsHtml = Array.from({ length: n }, (_, i) =>
+        STAR_SVG.replace('<svg ', `<svg style="animation-delay:${0.2 + i * 0.35}s" `),
+      ).join('');
       container.innerHTML = `
-        <div class="fish-stars">${'⭐'.repeat(n)}</div>
-        <p class="fish-text">Foarte bine!</p>
+        <div class="peste-finish">
+          <div class="peste-finish-fish">${FISH_SVG}</div>
+          <div class="peste-stars">${starsHtml}</div>
+          <p class="peste-finish-text">Foarte bine!</p>
+        </div>
       `;
       speak('Foarte bine! Ai primit stele!');
-      setTimeout(onDone, 2500);
+      setTimeout(() => {
+        if (container.isConnected) onDone();
+      }, 3200);
     },
   });
 }
