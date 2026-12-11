@@ -117,3 +117,37 @@ body {
 }
 
 @keyframes badge-pulse { 50% { scale: 1.15; } }
+
+/* Locurile de pe hartă se ating: zonă mare, invizibilă. */
+.map-place { cursor: pointer; }
+.map-hit { fill: transparent; }
+.map-place.done .map-animal, .map-place.done .map-decor { opacity: 0.75; }
+.map-check circle { fill: #43a047; stroke: #fff; stroke-width: 6; }
+.map-check text { fill: #fff; font-size: 52px; font-weight: bold; }
+.map-medal.won { animation: badge-pulse 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+/* ---------- Ecranul unui eveniment (pornit de pe hartă) ---------- */
+
+.event-screen {
+  justify-content: flex-start;
+  gap: 1vh;
+  padding: 1.5rem;
+}
+.event-screen .icon-btn { z-index: 10; }
+.event-stage {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.event-finish {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.event-stars { font-size: clamp(5rem, 14vw, 10rem); }
+.event-stars span { display: inline-block; animation: pop 0.5s ease-out both; }
+.event-stars span:nth-child(2) { animation-delay: 0.3s; }
+.event-stars span:nth-child(3) { animation-delay: 0.6s; }

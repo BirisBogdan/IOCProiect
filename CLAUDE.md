@@ -34,9 +34,9 @@ index.html              # pagina jocului, încarcă src/main.ts
 src/
   main.ts               # punctul de intrare, navigarea între ecrane
   style.css             # stiluri comune (butoane mari, animații)
-  core/                 # voce și sunet (sound.ts); (planificat) registrul de evenimente
-  screens/              # menu.ts, map.ts; (planificat) scor final
-  events/               # (planificat) evenimentele colegilor, câte un folder fiecare
+  core/                 # sound.ts (voce, sunet), events.ts (registerEvent, tipuri), load-events.ts (încărcare automată)
+  screens/              # menu.ts, map.ts, event.ts (rulează un eveniment de pe hartă); (planificat) scor final
+  events/               # evenimentele colegilor, câte un folder fiecare (+ fișiere comune <animal>-*.ts/.css)
     <animal>-<nume>/    #   ex. pisica-lapte/  → index.ts + imagini/sunete proprii
 docs/                   # documentație de proiectare (în română)
 tasks/                  # câte un fișier per task mare; cele gata în tasks/done/

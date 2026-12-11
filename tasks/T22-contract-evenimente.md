@@ -1,6 +1,6 @@
 # T22 – Contractul evenimentelor
 
-**Status:** de făcut
+**Status:** în lucru (varianta minimă e gata: evenimentele colegilor rulează pe hartă)
 **Responsabil:** Bogdan
 **Depinde de:** T07
 
@@ -10,10 +10,10 @@ Fiecare coleg face câteva evenimente (mini-jocuri) pentru animăluțe. Harta tr
 
 ## Ce trebuie făcut
 
-- [ ] Tipurile comune în `src/core/`: animalele (`caine`, `pisica`, `hamster`, `papagal`, `peste`, `iepure`), evenimentul, contextul primit de eveniment
-- [ ] Funcția `registerEvent({ id, animal, title, author, start(ctx) })`
-- [ ] Contextul `ctx`: `container` (div gol), `speak(text)`, `finish(stele)` (1–3 stele)
-- [ ] Încărcare automată a tuturor evenimentelor din `src/events/*/index.ts`, ca nimeni să nu editeze o listă comună
+- [x] Tipurile comune în `src/core/`: animalele (`caine`, `pisica`, `hamster`, `papagal`, `peste`, `iepure`), evenimentul, contextul primit de eveniment
+- [x] Funcția `registerEvent({ id, animal, title, author, start(ctx) })`
+- [x] Contextul `ctx`: `container` (div gol), `speak(text)`, `finish(stele)` (1–3 stele)
+- [x] Încărcare automată a tuturor evenimentelor din `src/events/*/index.ts`, ca nimeni să nu editeze o listă comună (`src/core/load-events.ts`; merge cu `export default` sau cu `registerEvent`)
 - [ ] Un eveniment demo simplu, ca exemplu pentru colegi
 - [ ] Mod de test: pornirea unui singur eveniment direct din URL (ex. `?event=pisica-lapte`)
 - [ ] Ghid scurt pentru colegi în `docs/ghid-evenimente.md`
@@ -25,4 +25,6 @@ Fiecare coleg face câteva evenimente (mini-jocuri) pentru animăluțe. Harta tr
 
 ## Rezultat
 
-_Se completează la final._
+_Parțial (2026-12-11):_ `src/core/events.ts` (tipuri + `registerEvent`), `src/core/load-events.ts` (încărcare automată),
+`src/screens/event.ts` (ecranul care rulează un eveniment de pe hartă). Evenimentele existente (câine, pisică, pește)
+sunt preluate fără să fie modificate, prin `export default`. Rămân: evenimentul demo, modul de test din URL, ghidul, CLAUDE.md.
