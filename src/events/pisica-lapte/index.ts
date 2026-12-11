@@ -1,8 +1,9 @@
 import '../pisica.css';
+import { R } from '../pisica-replici';
+import { afterVoice, idleHint, say } from '../pisica-voce';
 import { BOWL_SVG, JUICE_SVG, KETCHUP_SVG, MILK_SVG, ROOM, catSvg } from '../pisica-svg';
 import {
     flyTo,
-    idleHint,
     makeDraggable,
     purr,
     replay,
@@ -53,11 +54,11 @@ const event: PisicaEvent = {
         let busy = false;
         let done = false;
 
-        ctx.speak('Pisicuței îi este sete! Găsește laptele și toarnă-l în bol.');
+        say(ctx, R.lapteStart, 'sad');
 
         const hint = idleHint(ctx.container, 9000, () => {
             replay(milk, 'pisica-pop');
-            ctx.speak(poured === 0 ? 'Unde e laptele? Atinge sticla cu lapte!' : 'Mai toarnă lapte în bol!');
+            say(ctx, poured === 0 ? R.lapteUnde : R.lapteMai, 'short');
         });
 
         /** Sticla zboară deasupra bolului, se înclină și laptele curge. */
@@ -77,7 +78,7 @@ const event: PisicaEvent = {
                 resetPos(milk);
                 if (poured < POURS) {
                     busy = false;
-                    ctx.speak(poured === 1 ? 'Bravo! Mai toarnă puțin!' : 'Foarte bine! Încă o dată!');
+                    say(ctx, poured === 1 ? R.lapteTurnat1 : R.lapteTurnat2);
                 } else {
                     drink();
                 }
@@ -88,7 +89,7 @@ const event: PisicaEvent = {
         function drink(): void {
             done = true;
             hint.stop();
-            ctx.speak('Bolul e plin! Uite cum bea pisicuța laptele.');
+            say(ctx, R.laptePlin);
             // Pisica se apropie de bol și linge laptele, care scade încet.
             const c = cat.getBoundingClientRect();
             const b = bowl.getBoundingClientRect();
@@ -98,13 +99,13 @@ const event: PisicaEvent = {
             [0.66, 0.33, 0.1].forEach((level, i) =>
                 window.setTimeout(() => bowl.style.setProperty('--level', String(level)), 1300 + i * 600),
             );
-            window.setTimeout(() => {
+            afterVoice(ctx, 3400, () => {
                 cat.classList.remove('lapping');
                 cat.classList.add('happy', 'purring');
                 purr();
-                ctx.speak('Bravo! Pisicuța a băut laptele și toarce de bucurie!');
-            }, 3400);
-            window.setTimeout(() => ctx.finish(starsFor(mistakes)), 6400);
+                say(ctx, R.lapteGata, 'happy');
+                afterVoice(ctx, 2500, () => ctx.finish(starsFor(mistakes)));
+            });
         }
 
         ctx.container.querySelectorAll<HTMLElement>('.pisica-item').forEach((item) => {
@@ -119,7 +120,7 @@ const event: PisicaEvent = {
                         mistakes++;
                         resetPos(item);
                         replay(item, 'pisica-shake');
-                        ctx.speak('Pisicuța nu bea asta. Pisicuța vrea lapte!');
+                        say(ctx, R.lapteGresit, 'short');
                     }
                 },
                 () => busy || done,

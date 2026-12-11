@@ -41,22 +41,6 @@ export function starsFor(mistakes: number): number {
     return Math.max(1, 3 - mistakes);
 }
 
-/** Pornește un indiciu dacă copilul nu face nimic câteva secunde. `poke()` amână indiciul. */
-export function idleHint(root: HTMLElement, every: number, onIdle: () => void): { poke(): void; stop(): void } {
-    let last = Date.now();
-    const id = window.setInterval(() => {
-        if (!root.isConnected) window.clearInterval(id);
-        else if (Date.now() - last >= every) {
-            last = Date.now();
-            onIdle();
-        }
-    }, 500);
-    return {
-        poke: () => (last = Date.now()),
-        stop: () => window.clearInterval(id),
-    };
-}
-
 // ---------- Mutarea obiectelor (tras cu degetul sau doar atins) ----------
 
 const offsets = new WeakMap<HTMLElement, { x: number; y: number }>();
@@ -159,16 +143,22 @@ export function spawnHeart(root: HTMLElement, x: number, y: number): void {
 
 let audio: AudioContext | null = null;
 
+/** Un singur AudioContext pentru toate sunetele pisicii (null dacă browserul nu are). */
+function getAudio(): AudioContext | null {
+    if (!isSoundOn() || !('AudioContext' in window)) return null;
+    audio ??= new AudioContext();
+    void audio.resume();
+    return audio;
+}
+
 /**
  * Sunetul de tors: zgomot grav care „vibrează” de ~25 de ori pe secundă.
  * Generat din browser, fără fișiere audio. Respectă butonul de sunet.
  * TODO(T17): poate fi înlocuit cu o înregistrare reală.
  */
 export function purr(seconds = 2.4): void {
-    if (!isSoundOn() || !('AudioContext' in window)) return;
-    audio ??= new AudioContext();
-    const ac = audio;
-    void ac.resume();
+    const ac = getAudio();
+    if (!ac) return;
 
     const length = Math.floor(ac.sampleRate * seconds);
     const buffer = ac.createBuffer(1, length, ac.sampleRate);

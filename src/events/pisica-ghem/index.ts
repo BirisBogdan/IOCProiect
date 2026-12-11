@@ -1,6 +1,8 @@
 import '../pisica.css';
+import { R } from '../pisica-replici';
+import { afterVoice, idleHint, say } from '../pisica-voce';
 import { ROOM, YARN_SVG, catSvg } from '../pisica-svg';
-import { idleHint, purr, replay, type PisicaEvent } from '../pisica-utils';
+import { purr, replay, type PisicaEvent } from '../pisica-utils';
 
 // „Ne jucăm cu ghemul”: copilul atinge ghemul de lână, ghemul se rostogolește
 // în alt loc și pisica sare după el. La a 4-a atingere pisica prinde ghemul.
@@ -50,7 +52,7 @@ const event: PisicaEvent = {
 
         const hint = idleHint(ctx.container, 7000, () => {
             replay(yarn, 'pisica-pop');
-            ctx.speak('Atinge ghemul de lână!');
+            say(ctx, R.ghemIndiciu);
         });
 
         yarn.addEventListener('click', () => {
@@ -67,8 +69,8 @@ const event: PisicaEvent = {
                 yarn.style.top = `${next.y}%`;
                 replay(yarn, 'roll');
                 window.setTimeout(() => chase(next.x), 250);
-                const praise = ['Hop! Pisicuța aleargă după ghem!', 'Bravo! Încă o dată!', 'Ce repede e pisicuța!'];
-                ctx.speak(praise[catches - 1]);
+                const praise = [R.ghem1, R.ghem2, R.ghem3];
+                say(ctx, praise[catches - 1], 'short');
                 window.setTimeout(() => (busy = false), 1000);
                 return;
             }
@@ -85,12 +87,12 @@ const event: PisicaEvent = {
                 replay(cat, 'pounce');
                 cat.classList.add('happy', 'purring');
                 purr();
-                ctx.speak('Bravo! Pisicuța a prins ghemul! S-a distrat de minune cu tine!');
+                say(ctx, R.ghemGata, 'happy');
             }, 800);
-            window.setTimeout(() => ctx.finish(3), 4200);
+            afterVoice(ctx, 4200, () => ctx.finish(3));
         });
 
-        ctx.speak('Pisicuța vrea să se joace! Atinge ghemul de lână ca să-l rostogolești.');
+        say(ctx, R.ghemStart, 'happy');
     },
 };
 

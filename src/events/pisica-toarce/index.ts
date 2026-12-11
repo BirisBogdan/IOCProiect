@@ -1,6 +1,8 @@
 import '../pisica.css';
+import { R } from '../pisica-replici';
+import { afterVoice, idleHint, say } from '../pisica-voce';
 import { ROOM, catSvg } from '../pisica-svg';
-import { idleHint, purr, replay, shuffle, spawnHeart, starsFor, type PisicaEvent } from '../pisica-utils';
+import { purr, replay, shuffle, spawnHeart, starsFor, type PisicaEvent } from '../pisica-utils';
 
 // „Pisica toarce”: întâi copilul mângâie pisica (plimbă degetul pe ea sau o atinge)
 // până când toarce. Apoi recunoaște pisica fericită, care toarce, lângă una supărată (de 2 ori).
@@ -51,7 +53,7 @@ const event: PisicaEvent = {
             }
             if (petted >= PET_NEEDED / 2 && !cat.classList.contains('happy')) {
                 cat.classList.add('happy'); // închide ochii de plăcere
-                ctx.speak('Îi place! Mai mângâi-o!');
+                say(ctx, R.toarceIiPlace);
             }
             if (petted >= PET_NEEDED) startPurr();
         }
@@ -61,16 +63,14 @@ const event: PisicaEvent = {
             held = false;
             cat.classList.add('purring');
             purr(3);
-            ctx.speak('Auzi? Pisicuța toarce! Când toarce, înseamnă că e fericită.');
-            window.setTimeout(() => {
-                if (ctx.container.isConnected) recognize(1);
-            }, 5000);
+            say(ctx, R.toarceAuzi);
+            afterVoice(ctx, 3500, () => recognize(1));
         }
 
         const hint = idleHint(ctx.container, 8000, () => {
             if (purring) return;
             replay(cat, 'pisica-pop');
-            ctx.speak('Plimbă degetul pe blana pisicuței, ca s-o mângâi!');
+            say(ctx, R.toarceIndiciu, 'short');
         });
 
         area.addEventListener('pointerdown', (e) => {
@@ -93,7 +93,7 @@ const event: PisicaEvent = {
         area.addEventListener('pointerup', release);
         area.addEventListener('pointercancel', release);
 
-        ctx.speak('Pisicuța vrea să fie mângâiată. Plimbă degetul pe blana ei!');
+        say(ctx, R.toarceStart, 'happy');
 
         // ---------- Partea 2: care pisică toarce? ----------
 
@@ -117,15 +117,15 @@ const event: PisicaEvent = {
             stage.querySelectorAll<HTMLElement>('.pisica-cat.happy').forEach((c) => (c.style.animation = 'none'));
 
             let answered = false;
-            ctx.speak(
+            say(ctx, 
                 round === 1
-                    ? 'Uite două pisicuțe. Care pisicuță toarce și e fericită? Atinge-o!'
-                    : 'Încă o dată! Care pisicuță e fericită?',
+                    ? R.toarceRunda1
+                    : R.toarceRunda2,
             );
             const roundHint = idleHint(ctx.container, 9000, () => {
                 if (answered) return;
                 purr(1.5);
-                ctx.speak('Pisicuța fericită are ochii închiși și zâmbește.');
+                say(ctx, R.toarceRundaIndiciu);
             });
 
             stage.querySelectorAll<HTMLButtonElement>('.pisica-choice').forEach((btn) => {
@@ -136,7 +136,7 @@ const event: PisicaEvent = {
                     if (!choice.happy) {
                         mistakes++;
                         replay(btn, 'pisica-shake');
-                        ctx.speak('Pisicuța asta e supărată. Caută pisicuța care toarce!');
+                        say(ctx, R.toarceGresit);
                         return;
                     }
                     answered = true;
@@ -158,13 +158,11 @@ const event: PisicaEvent = {
                         );
                     }
                     if (round < ROUNDS) {
-                        ctx.speak('Bravo! Asta e pisicuța fericită!');
-                        window.setTimeout(() => {
-                            if (ctx.container.isConnected) recognize(round + 1);
-                        }, 2500);
+                        say(ctx, R.toarceCorect);
+                        afterVoice(ctx, 2000, () => recognize(round + 1));
                     } else {
-                        ctx.speak('Bravo! Știi când pisicuța e fericită: atunci când toarce!');
-                        window.setTimeout(() => ctx.finish(starsFor(mistakes)), 3200);
+                        say(ctx, R.toarceGata);
+                        afterVoice(ctx, 3200, () => ctx.finish(starsFor(mistakes)));
                     }
                 });
             });

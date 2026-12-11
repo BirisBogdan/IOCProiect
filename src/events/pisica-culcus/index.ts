@@ -1,8 +1,9 @@
 import '../pisica.css';
+import { R } from '../pisica-replici';
+import { afterVoice, idleHint, say } from '../pisica-voce';
 import { BASKET_SVG, BLANKET_SVG, CACTUS_SVG, PILLOW_SVG, ROCK_SVG, ROOM, catSvg } from '../pisica-svg';
 import {
     flyTo,
-    idleHint,
     makeDraggable,
     purr,
     replay,
@@ -26,8 +27,8 @@ interface Thing {
 const THINGS: Thing[] = [
     { id: 'perna', svg: PILLOW_SVG, label: 'Pernă', soft: true, hint: '' },
     { id: 'patura', svg: BLANKET_SVG, label: 'Pătură', soft: true, hint: '' },
-    { id: 'piatra', svg: ROCK_SVG, label: 'Piatră', soft: false, hint: 'Piatra e tare! Pisicuța vrea ceva moale.' },
-    { id: 'cactus', svg: CACTUS_SVG, label: 'Cactus', soft: false, hint: 'Au, cactusul înțeapă! Pisicuța vrea ceva moale.' },
+    { id: 'piatra', svg: ROCK_SVG, label: 'Piatră', soft: false, hint: R.culcusPiatra },
+    { id: 'cactus', svg: CACTUS_SVG, label: 'Cactus', soft: false, hint: R.culcusCactus },
 ];
 const SOFT = THINGS.filter((t) => t.soft).length;
 
@@ -56,21 +57,21 @@ const event: PisicaEvent = {
         let busy = false;
         let done = false;
 
-        ctx.speak('Pisicuța e obosită. Pune în coș lucrurile moi, ca să-i faci un culcuș.');
+        say(ctx, R.culcusStart, 'sad');
 
         const hint = idleHint(ctx.container, 9000, () => {
             const next = THINGS.find(
                 (t) => t.soft && !ctx.container.querySelector(`[data-id="${t.id}"]`)!.classList.contains('used'),
             );
             if (next) replay(ctx.container.querySelector(`[data-id="${next.id}"]`)!, 'pisica-pop');
-            ctx.speak('Ce e moale? Pune în coș ceva moale!');
+            say(ctx, R.culcusIndiciu);
         });
 
         /** Pisica intră în coș, se culcă și toarce. */
         function sleep(): void {
             done = true;
             hint.stop();
-            ctx.speak('Bravo! Culcușul e gata! Hai, pisicuță, la somn.');
+            say(ctx, R.culcusGata, 'happy');
             window.setTimeout(() => {
                 const c = cat.getBoundingClientRect();
                 const b = basket.getBoundingClientRect();
@@ -79,16 +80,16 @@ const event: PisicaEvent = {
                 }px) scale(0.5)`;
                 cat.style.opacity = '0';
             }, 1800);
-            window.setTimeout(() => {
+            afterVoice(ctx, 2800, () => {
                 basket.classList.add('has-cat');
                 basket.insertAdjacentHTML(
                     'beforeend',
                     '<span class="pisica-zzz">z</span><span class="pisica-zzz two">Z</span>',
                 );
                 purr(3);
-                ctx.speak('Auzi? Pisicuța toarce. E fericită în culcușul ei moale!');
-            }, 2800);
-            window.setTimeout(() => ctx.finish(starsFor(mistakes)), 6500);
+                say(ctx, R.culcusToarce);
+                afterVoice(ctx, 3500, () => ctx.finish(starsFor(mistakes)));
+            });
         }
 
         ctx.container.querySelectorAll<HTMLElement>('.pisica-item').forEach((item) => {
@@ -102,7 +103,7 @@ const event: PisicaEvent = {
                         mistakes++;
                         resetPos(item);
                         replay(item, 'pisica-shake');
-                        ctx.speak(thing.hint);
+                        say(ctx, thing.hint);
                         return;
                     }
                     busy = true;
@@ -113,7 +114,7 @@ const event: PisicaEvent = {
                         replay(basket, 'pisica-pop');
                         placed++;
                         busy = false;
-                        if (placed < SOFT) ctx.speak('Bravo! E moale! Mai pune ceva moale.');
+                        if (placed < SOFT) say(ctx, R.culcusMoale);
                         else sleep();
                     }, 500);
                 },

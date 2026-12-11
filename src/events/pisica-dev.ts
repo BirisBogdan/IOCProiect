@@ -11,6 +11,8 @@ import {
     catSvg,
 } from './pisica-svg';
 import type { PisicaEvent } from './pisica-utils';
+import { R } from './pisica-replici';
+import { afterVoice, meow, say, stopVoice } from './pisica-voce';
 import pisicaLapte from './pisica-lapte';
 import pisicaPerie from './pisica-perie';
 import pisicaGhem from './pisica-ghem';
@@ -51,6 +53,9 @@ function showList(): void {
     </main>
   `;
     app.querySelector<HTMLElement>('.screen')!.prepend(createSoundButton());
+    // Atingi pisica din titlu → mieună.
+    const headerCat = app.querySelector<HTMLElement>('.pisica-header .pisica-cat')!;
+    headerCat.addEventListener('click', () => void meow('happy'));
     app.querySelectorAll<HTMLButtonElement>('[data-id]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const found = EVENTS.find((e) => e.event.id === btn.dataset.id)!;
@@ -73,13 +78,14 @@ function run(event: PisicaEvent): void {
 
     app.querySelector<HTMLButtonElement>('.home-btn')!.addEventListener('click', () => {
         finished = true; // un finish întârziat nu mai are efect după ieșire
+        stopVoice();
         showList();
     });
 
-    event.start({
+    const ctx = {
         container,
         speak,
-        finish(stars) {
+        finish(stars: number) {
             if (finished) return;
             finished = true;
             const n = Math.min(3, Math.max(1, Math.round(stars))); // 1–3 stele, niciodată 0
@@ -92,12 +98,11 @@ function run(event: PisicaEvent): void {
           <div class="pisica-stars">${starsHtml}</div>
           <p class="pisica-finish-text">Foarte bine!</p>
         </div>`;
-            speak('Foarte bine! Ai primit stele!');
-            setTimeout(() => {
-                if (container.isConnected) showList();
-            }, 3200);
+            say(ctx, R.stele, 'happy');
+            afterVoice(ctx, 3200, showList); // înapoi la listă după ce vocea a terminat
         },
-    });
+    };
+    event.start(ctx);
 }
 
 showList();

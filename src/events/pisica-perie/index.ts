@@ -1,6 +1,8 @@
 import '../pisica.css';
+import { R } from '../pisica-replici';
+import { afterVoice, idleHint, say } from '../pisica-voce';
 import { BRUSH_SVG, KNOT_SVG, ROOM, SPARKLE_SVG, catSvg } from '../pisica-svg';
-import { idleHint, purr, replay, type PisicaEvent } from '../pisica-utils';
+import { purr, replay, type PisicaEvent } from '../pisica-utils';
 
 // „Periem pisica”: blana are noduri. Copilul pune degetul pe pisică și o „perie”
 // (peria vine după deget). Fiecare nod atins dispare. Merge și doar cu atingeri.
@@ -80,8 +82,8 @@ const event: PisicaEvent = {
             left--;
             hint.poke();
             if (left > 0) {
-                const praise = ['Bravo!', 'Foarte bine!', 'Ce frumos!', 'Încă unul!'];
-                ctx.speak(praise[(knots.length - left - 1) % praise.length]);
+                const praise = [R.bravo, R.foarteBine, R.ceFrumos, R.incaUnul];
+                say(ctx, praise[(knots.length - left - 1) % praise.length]);
                 return;
             }
             done = true;
@@ -102,15 +104,15 @@ const event: PisicaEvent = {
                 }, i * 220);
             }
             purr();
-            ctx.speak('Bravo! Pisicuța are blana frumoasă și lucioasă! Uite cum toarce.');
-            window.setTimeout(() => ctx.finish(3), 3800);
+            say(ctx, R.perieGata, 'happy');
+            afterVoice(ctx, 3800, () => ctx.finish(3));
         }
 
         const hint = idleHint(ctx.container, 9000, () => {
             const next = knots.find((k) => !k.classList.contains('gone'));
             if (next) replay(next, 'pisica-pop');
             replay(brush, 'pisica-pop');
-            ctx.speak('Pune degetul pe blana pisicuței și periaz-o!');
+            say(ctx, R.perieIndiciu);
         });
 
         stage.addEventListener('pointerdown', (e) => {
@@ -140,7 +142,7 @@ const event: PisicaEvent = {
 
         // Așteptăm desenarea ca să știm unde e pisica pe ecran.
         requestAnimationFrame(brushRest);
-        ctx.speak('Blana pisicuței s-a încâlcit! Pune degetul pe pisică și periaz-o, până dispar toate nodurile.');
+        say(ctx, R.perieStart, 'sad');
     },
 };
 
