@@ -37,7 +37,7 @@ Fiecare coleg ia unul sau mai multe animale și face **câteva evenimente** (min
 - [ ] **T30** – Evenimente câine — Responsabil: Morar Luciana 
     task-uri: ajuta catelul sa ajunga acasa, gaseste mingea catelului,alege mancarea potrivita, urmeaza labutele.
   - idei: alege hrana potrivită (boabe sau os), umple bolul cu apă, aruncă mingea, îl spală, îi pregătește cușca
-- [ ] **T31** – Evenimente pisică — Responsabil: _
+- [~] **T31** – Evenimente pisică — Responsabil: Buruian Bogdan (prototip funcțional pe branch-ul `T31-Pisica`, ecran de test la `/pisica.html`: lapte în bol, periat blana, ghemul de lână, culcuș moale, recunoaște când toarce)
   - idei: lapte în bol, o perie, ghemul de lână, culcuș moale, recunoaște când toarce
 - [ ] **T32** – Evenimente hamster — Responsabil: _
   - idei: hrană potrivită, apă, curăță cușca, culcuș, rotița și tunelurile
