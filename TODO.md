@@ -39,7 +39,7 @@ Fiecare coleg ia unul sau mai multe animale și face **câteva evenimente** (min
   - idei: alege hrana potrivită (boabe sau os), umple bolul cu apă, aruncă mingea, îl spală, îi pregătește cușca
 - [~] **T31** – Evenimente pisică — Responsabil: Buruian Bogdan (prototip funcțional pe branch-ul `T31-Pisica`, ecran de test la `/pisica.html`: lapte în bol, periat blana, ghemul de lână, culcuș moale, recunoaște când toarce)
   - idei: lapte în bol, o perie, ghemul de lână, culcuș moale, recunoaște când toarce
-- [ ] **T32** – Evenimente hamster — Responsabil: _
+- [~] **T32** – Evenimente hamster — Responsabil: Darius (prototip funcțional pe branch-ul `darius/T32-hamster`, ecran de test la `/hamster.html`: tunelul hamsterului, rotița hamsterului, hrănește hamsterul)
   - idei: hrană potrivită, apă, curăță cușca, culcuș, rotița și tunelurile
 - [ ] **T33** – Evenimente papagal — Responsabil: _
   - idei: semințe și fructe potrivite, schimbă apa, curăță colivia, jucării, recunoaște sunetul papagalului
