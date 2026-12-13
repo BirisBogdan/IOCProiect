@@ -1,0 +1,658 @@
+/* Stiluri comune pentru evenimentele hamsterului.
+   Toate clasele încep cu „hamster-”, ca să nu se ciocnească cu ale colegilor. */
+
+.hamster-screen {
+  background: linear-gradient(180deg, #fff8e1 0%, #ffecb3 100%);
+}
+
+.hamster-play {
+  justify-content: flex-start;
+  gap: 1vh;
+  padding: 1.5rem;
+}
+
+.hamster-play .icon-btn {
+  z-index: 10;
+}
+
+.hamster-stage {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Scena labirintului ---------- */
+
+.hamster-event {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.75) 0 18%, transparent 38%),
+    radial-gradient(circle at 86% 82%, rgba(255, 224, 130, 0.55) 0 20%, transparent 45%),
+    linear-gradient(180deg, #fff9e6 0%, #f3e5ab 68%, #dcedc8 68%, #c5e1a5 100%);
+  box-shadow: inset 0 0 0 6px rgba(141, 110, 99, 0.18);
+  touch-action: none;
+}
+
+/* ---------- Bara de progres cu semințe ---------- */
+
+.hamster-progress {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 4px solid #ffb300;
+  box-shadow: 0 6px 0 rgba(255, 179, 0, 0.25);
+}
+
+.hamster-progress-dot {
+  width: 38px;
+  height: 38px;
+  opacity: 0.28;
+  transform: scale(0.88);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+}
+
+.hamster-progress-dot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hamster-progress-dot.on {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+/* ---------- Containerul SVG ---------- */
+
+.hamster-maze-wrap {
+  width: min(96%, 130vh);
+  max-height: 92%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamster-maze-svg {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  display: block;
+  overflow: visible;
+  touch-action: none;
+}
+
+/* ---------- Tuneluri de hamster (stil tuburi colorate translucide) ---------- */
+
+.hamster-tube-shadow {
+  fill: none;
+  stroke: rgba(93, 64, 55, 0.18);
+  stroke-width: 78;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hamster-tube-outer {
+  fill: none;
+  stroke-width: 72;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hamster-tube-inner {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.52);
+  stroke-width: 52;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hamster-tube-gloss {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 28 36;
+}
+
+.hamster-tube-crumbs {
+  fill: none;
+  stroke: #ffb300;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-dasharray: 1 28;
+  opacity: 0.85;
+}
+
+.hamster-tube-visited {
+  fill: none;
+  stroke: rgba(129, 199, 132, 0.55);
+  stroke-width: 48;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.hamster-tube-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 96;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+
+.hamster-tube-hit.disabled {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* ---------- Noduri / ținte interactive ---------- */
+
+.hamster-node-group {
+  cursor: pointer;
+}
+
+.hamster-node-group.locked {
+  cursor: default;
+}
+
+.hamster-node-halo {
+  fill: rgba(255, 213, 79, 0.45);
+  stroke: #ff9800;
+  stroke-width: 6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.hamster-node-group.reachable .hamster-node-halo {
+  opacity: 1;
+  animation: hamster-pulse 1.3s ease-in-out infinite;
+}
+
+.hamster-node-group.hint-strong .hamster-node-halo {
+  fill: rgba(255, 213, 79, 0.72);
+  stroke: #ef6c00;
+  stroke-width: 8;
+  animation: hamster-pulse-strong 0.75s ease-in-out infinite;
+}
+
+.hamster-node-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s ease, opacity 0.3s ease;
+}
+
+.hamster-node-group.collected .hamster-seed-art {
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+.hamster-node-group.shake .hamster-node-body {
+  animation: hamster-shake 0.52s ease-in-out;
+}
+
+.hamster-node-group.pop .hamster-node-body {
+  animation: hamster-pop 0.55s ease-out;
+}
+
+.hamster-node-hit {
+  fill: transparent;
+}
+
+/* ---------- Hamsterul ---------- */
+
+.hamster-token {
+  cursor: grab;
+}
+
+.hamster-token.dragging {
+  cursor: grabbing;
+}
+
+.hamster-token-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.18s ease;
+}
+
+.hamster-token-inner.scurry {
+  animation: hamster-waddle 0.24s ease-in-out infinite alternate;
+}
+
+.hamster-token-inner.happy {
+  animation: hamster-jump 0.65s ease-out 3;
+}
+
+.hamster-token-inner.bonk {
+  animation: hamster-shake 0.45s ease-in-out;
+}
+
+.hamster-token-inner.munch {
+  animation: hamster-pop 0.45s ease-out;
+}
+
+/* ---------- Decor: rotița hamsterului ---------- */
+
+.hamster-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hamster-spin 16s linear infinite;
+}
+
+/* ---------- Mini-joc 2: Rotița hamsterului (hamster-rotita) ---------- */
+
+.hamster-wheel-game {
+  gap: 1.8vh;
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+}
+
+.hamster-meter {
+  position: relative;
+  width: min(560px, 78vw);
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 5px solid #ff8f00;
+  box-shadow: 0 6px 0 rgba(255, 143, 0, 0.25);
+  overflow: visible;
+  z-index: 4;
+}
+
+.hamster-meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #66bb6a 0%, #ffca28 55%, #ff7043 100%);
+  transition: width 0.16s ease-out;
+}
+
+.hamster-meter-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hamster-meter-star {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.85);
+  font-size: 2.2rem;
+  filter: grayscale(1) opacity(0.45);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s;
+}
+
+.hamster-meter-star.on {
+  filter: none;
+  transform: translate(-50%, -50%) scale(1.28);
+}
+
+.hamster-wheel-stage {
+  position: relative;
+  width: min(460px, 74vw, 54vh);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.hamster-wheel-stage svg.hamster-wheel-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.hamster-wheel-rotor {
+  transform-box: view-box;
+  transform-origin: 200px 185px;
+}
+
+.hamster-runner-group {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hamster-runner-group.happy {
+  animation: hamster-jump 0.6s ease-out 3;
+}
+
+.hamster-wind {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.hamster-wheel-stage.turbo .hamster-wind {
+  opacity: 1;
+  animation: hamster-wind-dash 0.35s linear infinite;
+}
+
+.hamster-tap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-width: clamp(200px, 32vw, 300px);
+  padding: 0.9rem 2.2rem;
+  border-radius: 999px;
+  border: 6px solid #e65100;
+  background: linear-gradient(180deg, #ffca28 0%, #ffa726 100%);
+  color: #4e342e;
+  font-family: inherit;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 0 #e65100;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  z-index: 4;
+}
+
+.hamster-tap-btn:active,
+.hamster-tap-btn.pressed {
+  transform: translateY(6px) scale(0.97);
+  box-shadow: 0 4px 0 #e65100;
+}
+
+.hamster-tap-btn.hint-pulse {
+  animation: hamster-pulse-strong 0.8s ease-in-out infinite;
+}
+
+.hamster-spark-burst {
+  position: absolute;
+  pointer-events: none;
+  font-size: 2.4rem;
+  z-index: 6;
+  animation: hamster-spark-fly 0.75s ease-out forwards;
+}
+
+/* ---------- Mini-joc 3: Obrăjorii hamsterului (hamster-hrana) ---------- */
+
+.hamster-feed-game {
+  justify-content: space-between;
+  padding: 5.5rem 2rem 2rem;
+  gap: 2vh;
+}
+
+.hamster-feed-hero {
+  position: relative;
+  width: clamp(190px, 34vh, 300px);
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s ease;
+}
+
+.hamster-feed-hero svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.hamster-feed-hero .hamster-mouth-open {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.hamster-feed-hero.eating .hamster-mouth-open {
+  opacity: 1;
+}
+
+.hamster-feed-hero.eating .hamster-mouth-closed {
+  opacity: 0;
+}
+
+.hamster-feed-hero .hamster-cheek-l,
+.hamster-feed-hero .hamster-cheek-r {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hamster-feed-hero.cheeks-1 .hamster-cheek-l { transform: translate(-4px, 2px) scale(1.18); }
+.hamster-feed-hero.cheeks-1 .hamster-cheek-r { transform: translate(4px, 2px) scale(1.18); }
+
+.hamster-feed-hero.cheeks-2 .hamster-cheek-l { transform: translate(-9px, 3px) scale(1.36); }
+.hamster-feed-hero.cheeks-2 .hamster-cheek-r { transform: translate(9px, 3px) scale(1.36); }
+
+.hamster-feed-hero.cheeks-3 .hamster-cheek-l { transform: translate(-13px, 4px) scale(1.52); }
+.hamster-feed-hero.cheeks-3 .hamster-cheek-r { transform: translate(13px, 4px) scale(1.52); }
+
+.hamster-feed-hero.drop-hot {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 18px rgba(255, 193, 7, 0.85));
+}
+
+.hamster-feed-hero.munch {
+  animation: hamster-pop 0.5s ease-out;
+}
+
+.hamster-feed-hero.no {
+  animation: hamster-shake 0.48s ease-in-out;
+}
+
+.hamster-feed-hero.happy {
+  animation: hamster-jump 0.65s ease-out 3;
+}
+
+.hamster-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 30px);
+  width: min(920px, 95%);
+  padding: 1.1rem 1.5rem;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 5px solid rgba(141, 110, 99, 0.35);
+  box-shadow: 0 10px 0 rgba(141, 110, 99, 0.16);
+}
+
+.hamster-food-card {
+  width: clamp(112px, 16vw, 155px);
+  aspect-ratio: 1;
+  padding: 12px;
+  border-radius: 28px;
+  border: 6px solid #8d6e63;
+  background: #ffffff;
+  cursor: grab;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 9px 0 rgba(141, 110, 99, 0.28);
+  touch-action: none;
+  transition: transform 0.25s ease, opacity 0.3s ease, border-color 0.2s, box-shadow 0.2s;
+}
+
+.hamster-food-card svg {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hamster-food-card.dragging {
+  cursor: grabbing;
+  transition: none;
+  z-index: 20;
+  box-shadow: 0 18px 24px rgba(0, 0, 0, 0.22);
+}
+
+.hamster-food-card.eaten {
+  opacity: 0;
+  transform: scale(0.2);
+  pointer-events: none;
+}
+
+.hamster-food-card.shake {
+  animation: hamster-shake 0.5s ease-in-out;
+  border-color: #e57373;
+}
+
+.hamster-food-card.hint-glow {
+  border-color: #ff9800;
+  background: #fffde7;
+  animation: hamster-pulse-strong 0.85s ease-in-out infinite;
+}
+
+/* ---------- Ecran de test (hamster.html) ---------- */
+
+.hamster-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hamster-header-avatar {
+  width: clamp(110px, 18vh, 170px);
+  cursor: pointer;
+}
+
+.hamster-header-avatar svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hamster-title {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  color: #5d4037;
+  text-align: center;
+}
+
+.hamster-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.hamster-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 240px;
+  padding: 1.5rem 2rem;
+  border: 6px solid #8d6e63;
+  border-radius: 30px;
+  background: #fff;
+  color: #4e342e;
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 0 rgba(141, 110, 99, 0.28);
+  transition: transform 0.15s ease;
+}
+
+.hamster-card:active {
+  transform: translateY(5px);
+}
+
+.hamster-card-art {
+  width: 110px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+}
+
+.hamster-card-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hamster-note {
+  font-size: 1rem;
+  color: #795548;
+}
+
+.hamster-finish {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.hamster-finish-stars {
+  font-size: clamp(5rem, 14vw, 9rem);
+}
+
+.hamster-finish-stars span {
+  display: inline-block;
+  animation: hamster-pop 0.55s ease-out both;
+}
+
+.hamster-finish-stars span:nth-child(2) { animation-delay: 0.28s; }
+.hamster-finish-stars span:nth-child(3) { animation-delay: 0.56s; }
+
+/* ---------- Keyframes ---------- */
+
+@keyframes hamster-pulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.65; }
+  50% { transform: scale(1.16); opacity: 1; }
+}
+
+@keyframes hamster-pulse-strong {
+  0%, 100% { transform: scale(0.96); opacity: 0.78; }
+  50% { transform: scale(1.26); opacity: 1; }
+}
+
+@keyframes hamster-waddle {
+  from { transform: rotate(-9deg) translateY(0); }
+  to { transform: rotate(9deg) translateY(-5px); }
+}
+
+@keyframes hamster-jump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-22px) scale(1.1); }
+}
+
+@keyframes hamster-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.24); }
+  100% { transform: scale(1); }
+}
+
+@keyframes hamster-shake {
+  20% { transform: translateX(-12px) rotate(-6deg); }
+  40% { transform: translateX(12px) rotate(6deg); }
+  60% { transform: translateX(-8px) rotate(-3deg); }
+  80% { transform: translateX(8px) rotate(3deg); }
+}
+
+@keyframes hamster-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hamster-wind-dash {
+  from { transform: translateX(12px); opacity: 0.9; }
+  to { transform: translateX(-24px); opacity: 0.2; }
+}
+
+@keyframes hamster-spark-fly {
+  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -70px))) scale(1.3); opacity: 0; }
+}
